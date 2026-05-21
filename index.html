@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Rating Component</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-orange: hsl(25, 97%, 53%);
+      --color-white: hsl(0, 0%, 100%);
+      --color-light-grey: hsl(217, 12%, 63%);
+      --color-medium-grey: hsl(216, 12%, 54%);
+      --color-dark-blue: hsl(213, 19%, 18%);
+      --color-very-dark-blue: hsl(216, 12%, 8%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Overpass', sans-serif;
+      background-color: var(--color-very-dark-blue);
+      color: var(--color-white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .card-container {
+      background: linear-gradient(145deg, hsl(213, 19%, 14%), hsl(213, 19%, 10%));
+      padding: 32px;
+      border-radius: 30px;
+      max-width: 412px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-state {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .text-center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Kontener ikony gwiazdki */
+    .icon-container {
+      background-color: hsl(213, 19%, 24%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .icon-container img {
+      width: 16px;
+      height: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      color: var(--color-light-grey);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Przyciski ocen 1-5 */
+    .rating-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .btn-rating {
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      background-color: hsl(213, 19%, 24%);
+      color: var(--color-light-grey);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-rating:hover {
+      background-color: var(--color-medium-grey);
+      color: var(--color-white);
+    }
+
+    .btn-rating.active {
+      background-color: var(--color-orange);
+      color: var(--color-white);
+    }
+
+    /* Przycisk Submit */
+    .btn-submit {
+      width: 100%;
+      background-color: var(--color-orange);
+      color: var(--color-white);
+      border: none;
+      border-radius: 25px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--color-white);
+      color: var(--color-orange);
+    }
+
+    /* Ilustracja stanu podziękowania */
+    .thank-you-img {
+      margin-top: 10px;
+      margin-bottom: 32px;
+      height: 108px;
+    }
+
+    .result-badge {
+      background-color: hsl(213, 19%, 24%);
+      color: var(--color-orange);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 375px) {
+      .card-container { padding: 24px; }
+      .btn-rating { width: 42px; height: 42px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card-container">
+    
+    <div id="rating-state" class="card-state">
+      <div class="icon-container">
+        <img src="https://api.iconify.design/solar:star-bold.svg?color=%23fc7614" alt="Star">
+      </div>
+      
+      <h1>How did we do?</h1>
+      <p class="description">
+        Please let us know how we did with your support request. All feedback is appreciated to help us improve our offering!
+      </p>
+
+      <div class="rating-buttons">
+        <button class="btn-rating" type="button">1</button>
+        <button class="btn-rating" type="button">2</button>
+        <button class="btn-rating" type="button">3</button>
+        <button class="btn-rating" type="button">4</button>
+        <button class="btn-rating" type="button">5</button>
+      </div>
+
+      <button id="submit-btn" class="btn-submit" type="button">SUBMIT</button>
+    </div>
+
+    <div id="thank-you-state" class="card-state text-center hidden">
+      <img src="https://api.iconify.design/fluent-mdl2:cell-phone.svg?color=%23fc7614" alt="Thank you" class="thank-you-img">
+      
+      <div class="result-badge">
+        You selected <span id="selected-rating">0</span> out of 5
+      </div>
+
+      <h1>Thank you!</h1>
+      <p class="description">
+        We appreciate you taking the time to give a rating. If you ever need more support, don't hesitate to get in touch!
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    const ratingButtons = document.querySelectorAll('.btn-rating');
+    const submitButton = document.getElementById('submit-btn');
+    const ratingState = document.getElementById('rating-state');
+    const thankYouState = document.getElementById('thank-you-state');
+    const selectedRatingText = document.getElementById('selected-rating');
+
+    let chosenRating = null;
+
+    ratingButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        ratingButtons.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        chosenRating = e.target.textContent;
+      });
+    });
+
+    submitButton.addEventListener('click', () => {
+      if (chosenRating) {
+        selectedRatingText.textContent = chosenRating;
+        ratingState.classList.add('hidden');
+        thankYouState.classList.remove('hidden');
+      } else {
+        alert('Please select a rating before submitting!');
+      }
+    });
+  </script>
+</body>
+</html>
